@@ -1,0 +1,16 @@
+# DragonForce VPN - robots.txt
+# https://dragonforce.lk/robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /verify-otp
+Disallow: /reset-password
+
+# Sitemap
+Sitemap: https://dragonforce.lk/sitemap.xml
+
+# Crawl delay for polite crawling
+Crawl-delay: 1

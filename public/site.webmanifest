@@ -1,0 +1,27 @@
+{
+  "name": "DragonForce VPN - Premium V2Ray Configs",
+  "short_name": "DragonForce",
+  "description": "Sri Lanka's #1 Premium V2Ray VPN Configuration Provider",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f0d",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "security"],
+  "lang": "en",
+  "dir": "ltr"
+}
