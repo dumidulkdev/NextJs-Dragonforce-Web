@@ -7,6 +7,13 @@ interface DragonLoaderProps {
   text?: string;
 }
 
+const overlayParticles = Array.from({ length: 20 }, () => ({
+  left: `${Math.random() * 100}%`,
+  top: `${Math.random() * 100}%`,
+  duration: `${3 + Math.random() * 4}s`,
+  delay: `${Math.random() * 2}s`,
+}));
+
 export default function DragonLoader({ size = "md", text }: DragonLoaderProps) {
   const sizeConfig = {
     sm: { container: "w-28 h-28", text: "text-xs", gap: "gap-2" },
@@ -89,15 +96,15 @@ export function DragonLoaderOverlay({ text = "Loading..." }: { text?: string }) 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0f0d]">
       {/* Animated background particles */}
       <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+        {overlayParticles.map((particle, i) => (
           <div
             key={i}
             className="absolute w-1 h-1 bg-emerald-500/30 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `float ${3 + Math.random() * 4}s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 2}s`,
+              left: particle.left,
+              top: particle.top,
+              animation: `float ${particle.duration} ease-in-out infinite`,
+              animationDelay: particle.delay,
             }}
           />
         ))}

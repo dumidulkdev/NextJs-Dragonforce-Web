@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     const supabase = createServerSupabaseClient();
 
     // Check if user exists
-    let { data: existingUser } = await supabase
+    const { data: existingUser } = await supabase
       .from("users")
       .select("*")
       .eq("phone", formattedPhone)

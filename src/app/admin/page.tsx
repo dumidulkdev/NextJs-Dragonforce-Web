@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Users, Package, FileText, Server, TrendingUp } from "lucide-react";
 
 interface Stats {
@@ -231,34 +232,34 @@ export default function AdminDashboard() {
           <h2 className="text-lg font-semibold">Quick Actions</h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <a
+          <Link
             href="/admin/packages/new"
             className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-gray-700 text-center transition-all"
           >
             <Package className="w-5 h-5 mx-auto mb-2 text-cyan-400" />
             <span className="text-sm">New Package</span>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/admin/posts/new"
             className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-gray-700 text-center transition-all"
           >
             <FileText className="w-5 h-5 mx-auto mb-2 text-purple-400" />
             <span className="text-sm">New Post</span>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/admin/servers"
             className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-gray-700 text-center transition-all"
           >
             <Server className="w-5 h-5 mx-auto mb-2 text-orange-400" />
             <span className="text-sm">Manage Servers</span>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/admin/users"
             className="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-gray-700 text-center transition-all"
           >
             <Users className="w-5 h-5 mx-auto mb-2 text-emerald-400" />
             <span className="text-sm">View Users</span>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

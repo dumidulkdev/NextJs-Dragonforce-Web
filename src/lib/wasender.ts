@@ -29,8 +29,8 @@ interface DowntimeRecord {
 // In-memory store for downtime tracking (will reset on server restart)
 // In production, you might want to use database for persistence
 let downtimeRecords: DowntimeRecord[] = [];
-let offlineStartTimes = new Map<string, number>();
-let notifiedOfflineServerIds = new Set<string>();
+const offlineStartTimes = new Map<string, number>();
+const notifiedOfflineServerIds = new Set<string>();
 
 /**
  * Send message to WhatsApp channel via WaSender API
