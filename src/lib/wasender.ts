@@ -6,8 +6,8 @@
 const WASENDER_API_URL = "https://www.wasenderapi.com/api/send-message";
 const WHATSAPP_CHANNEL_ID = "120363297655702871@newsletter";
 const OFFER_CHANNEL_ID = process.env.WASENDER_OFFER_CHANNEL_ID || "120363405415785632@newsletter"; // test channel default
-const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dragonforce-website-bmyus.ondigitalocean.app";
-const OFFER_WEBSITE_URL = process.env.NEXT_PUBLIC_OFFER_SITE_URL || "https://dragonx.cfd/";
+const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dragonlk.org";
+const OFFER_WEBSITE_URL = process.env.NEXT_PUBLIC_OFFER_SITE_URL || "https://dragonlk.org/";
 const OUTAGE_GRACE_MINUTES = Number(process.env.OUTAGE_GRACE_MINUTES || 3); // suppress alerts for short blips
 const OUTAGE_GRACE_PERIOD_MS = Math.max(1, OUTAGE_GRACE_MINUTES) * 60 * 1000;
 
@@ -229,7 +229,7 @@ export async function notifyServersDown(offlineServers: ServerStatus[]): Promise
     2️⃣ Go to Dashboard → Backup Configs
     3️⃣ Download backup server configs
 
-  🔗 Dashboard: https://dragonx.cfd/dashboard
+  🔗 Dashboard: https://dragonlk.org/dashboard
 
   ⏱️ *Maximum Expected Downtime:*
     \`15 minutes\`

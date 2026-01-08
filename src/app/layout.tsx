@@ -10,7 +10,7 @@ const poppins = Poppins({
   variable: "--font-poppins",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dragonforce.lk";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dragonlk.org";
 
 export const metadata: Metadata = {
   title: {
