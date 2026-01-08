@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase";
 import { getAuthUser } from "@/lib/admin-auth";
-import { sendAdminOrderNotification } from "@/lib/sms-notify";
+import { sendAdminOrderNotification, sendUserOrderPlacedNotification } from "@/lib/sms-notify";
 
 // POST - Submit order
 export async function POST(request: NextRequest) {
@@ -209,6 +209,21 @@ export async function POST(request: NextRequest) {
       verificationToken,
     }).catch((err) => {
       console.error("Failed to send admin notification:", err);
+    });
+
+    // Send SMS notification to user (don't block on this)
+    sendUserOrderPlacedNotification({
+      orderId: order.id,
+      userPhone: user.phone,
+      userName: user.name,
+      packageName: pkg.name,
+      serverName: server.name,
+      serverTier: server.server_tier || "lowend",
+      quantity,
+      totalPrice,
+      verificationToken,
+    }).catch((err) => {
+      console.error("Failed to send user order SMS:", err);
     });
 
     return NextResponse.json({

@@ -59,3 +59,103 @@ Check admin panel to approve.`;
     return false;
   }
 }
+
+interface UserOrderNotificationData extends OrderNotificationData {
+  adminNotes?: string | null;
+}
+
+export async function sendUserOrderPlacedNotification(
+  data: UserOrderNotificationData
+): Promise<boolean> {
+  try {
+    const tierLabel = data.serverTier === "highend" ? "High-End" : data.serverTier === "torrent" ? "Torrent" : "Low-End";
+    const message = `✅ DragonForce Order Received
+Order ID: ${data.orderId}
+Package: ${data.packageName}
+Server: ${data.serverName} (${tierLabel})
+Qty: ${data.quantity}
+Total: LKR ${data.totalPrice.toLocaleString()}
+Token: ${data.verificationToken}
+
+Status: Pending approval. We'll notify you once processed.`;
+
+    const response = await fetch("https://app.text.lk/api/v3/sms/send", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${process.env.TEXTLK_API_KEY}`,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify({
+        recipient: data.userPhone,
+        sender_id: process.env.TEXTLK_SENDER_ID || "DragonForce",
+        type: "plain",
+        message,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("User order SMS failed:", result);
+      return false;
+    }
+
+    console.log("User order SMS sent successfully");
+    return true;
+  } catch (error) {
+    console.error("User order SMS error:", error);
+    return false;
+  }
+}
+
+export async function sendUserOrderStatusNotification(
+  data: UserOrderNotificationData,
+  status: "approved" | "rejected"
+): Promise<boolean> {
+  try {
+    const tierLabel = data.serverTier === "highend" ? "High-End" : data.serverTier === "torrent" ? "Torrent" : "Low-End";
+    const statusLine = status === "approved"
+      ? "✅ Your order has been approved."
+      : "❌ Your order has been rejected.";
+    const adminNote = data.adminNotes ? `\nNote: ${data.adminNotes}` : "";
+    const followUp = status === "approved"
+      ? "\nConfigs are now available in your dashboard."
+      : "\nIf you need help, please contact support.";
+
+    const message = `DragonForce Order Update
+Order ID: ${data.orderId}
+Package: ${data.packageName}
+Server: ${data.serverName} (${tierLabel})
+Status: ${status.toUpperCase()}
+${statusLine}${adminNote}${followUp}`;
+
+    const response = await fetch("https://app.text.lk/api/v3/sms/send", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${process.env.TEXTLK_API_KEY}`,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: JSON.stringify({
+        recipient: data.userPhone,
+        sender_id: process.env.TEXTLK_SENDER_ID || "DragonForce",
+        type: "plain",
+        message,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("User status SMS failed:", result);
+      return false;
+    }
+
+    console.log("User status SMS sent successfully");
+    return true;
+  } catch (error) {
+    console.error("User status SMS error:", error);
+    return false;
+  }
+}

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminUser } from "@/lib/admin-auth";
 import { createServerSupabaseClient } from "@/lib/supabase";
+import { sendUserOrderStatusNotification } from "@/lib/sms-notify";
 
 // GET - Get single order
 export async function GET(
@@ -21,6 +22,8 @@ export async function GET(
       .select(`
         id,
         user_id,
+        package_id,
+        server_id,
         quantity,
         unit_price,
         tier_fee,
@@ -194,6 +197,70 @@ export async function PUT(
         { error: "Failed to update order" },
         { status: 500 }
       );
+    }
+
+    if (status === "approved" || status === "rejected") {
+      const userData = Array.isArray(order.user) ? order.user[0] : order.user;
+      const packageData = Array.isArray(order.package) ? order.package[0] : order.package;
+      const serverData = Array.isArray(order.server) ? order.server[0] : order.server;
+
+      let userPhone = userData?.phone;
+      let userName = userData?.name ?? null;
+      let packageName = packageData?.name;
+      let serverName = serverData?.name;
+      let serverTier = serverData?.server_tier || order.server_tier || "lowend";
+
+      // Fallback fetches when joined data isn't returned
+      if (!userPhone) {
+        const { data: userRow } = await supabase
+          .from("users")
+          .select("phone, name")
+          .eq("id", order.user_id)
+          .single();
+        userPhone = userRow?.phone;
+        userName = userName ?? userRow?.name ?? null;
+      }
+
+      if (!packageName && order.package_id) {
+        const { data: packageRow } = await supabase
+          .from("packages")
+          .select("name")
+          .eq("id", order.package_id)
+          .single();
+        packageName = packageRow?.name;
+      }
+
+      if ((!serverName || !serverTier) && order.server_id) {
+        const { data: serverRow } = await supabase
+          .from("servers")
+          .select("name, server_tier")
+          .eq("id", order.server_id)
+          .single();
+        serverName = serverName || serverRow?.name;
+        serverTier = serverTier || serverRow?.server_tier || "lowend";
+      }
+
+      if (userPhone) {
+        sendUserOrderStatusNotification(
+          {
+            orderId: order.id,
+            userPhone,
+            userName,
+            packageName: packageName || "Package",
+            serverName: serverName || "Server",
+            serverTier,
+            quantity: order.quantity,
+            totalPrice: order.total_price,
+            verificationToken: order.verification_token,
+            adminNotes: order.admin_notes,
+          },
+          status
+        ).catch((err) => {
+          console.error("Failed to send user status SMS:", err);
+        });
+      } else {
+        console.warn("User phone not found for order status SMS:", order.id);
+      }
     }
 
     return NextResponse.json({ order, message: "Order updated successfully" });
